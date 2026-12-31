@@ -2,23 +2,34 @@
 
 ## Purpose
 
-`html-social-hub-rust` is an early-stage project repository. Its name points to the intended direction: a social hub with an HTML interface, built with Rust. That direction is not implemented yet — this README documents the repository as it currently stands, not a finished product.
+`html-social-hub-rust` is a small social-hub project with an HTML interface, built in Rust. Version 0.1.0 is the first runnable release: a simple HTTP server written using only the Rust standard library, with no external dependencies, that serves a Persian HTML page titled "HTML Social Hub" with a short project description and a link to https://ho3seintork.ir.
 
-## Current status
+## Current status: v0.1.0
 
-The repository is at the very beginning:
+- `Cargo.toml` defines the `html-social-hub` package, version `0.1.0`, Rust edition 2021.
+- `src/main.rs` contains the whole application: a standard-library-only HTTP server listening on `127.0.0.1:8080`.
+- `.github/workflows/release.yml` builds the Windows executable with `cargo build --release` on `windows-latest` when a `v*` tag is pushed (or when run manually) and attaches `html-social-hub.exe` to the GitHub release for that tag.
+- This is an early release: it serves a single static page. There are no accounts, posts, or database features yet.
 
-- The only file committed so far (besides this README) is `.gitattributes`, which enables automatic text-file detection and line-ending normalization (`* text=auto`).
-- There is no source code yet: no Rust crate, no `Cargo.toml`, and no HTML files.
-- There are no tests, build configuration, or dependencies defined.
+## Running the Windows executable
 
-## Running the project
+1. Download `html-social-hub.exe` from the v0.1.0 GitHub release.
+2. Run `html-social-hub.exe` (double-click it, or start it from a terminal). It prints the local address in the terminal.
+3. Open http://127.0.0.1:8080 in your browser.
+4. To stop the server, close the terminal window or press `Ctrl+C` in it.
 
-There is nothing to run yet. Because no application code or build manifest exists in the repository, there are no install, build, or start commands to document at this stage. This section will be updated once the first code lands.
+## Running from source
+
+With a Rust toolchain installed:
+
+```sh
+cargo run --release
+```
+
+Then open http://127.0.0.1:8080 in your browser.
 
 ## Next steps
 
-1. Define the scope of the social hub: what it should do and for whom.
-2. Scaffold the Rust project (for example with Cargo) and commit the initial structure.
-3. Add the first HTML page(s) and decide how the Rust side will serve or generate them.
-4. Document the real setup and run commands here once they exist.
+1. Grow the single page into a real social hub (profiles, posts, links).
+2. Add tests and configuration for the listen address.
+3. Document each new feature here as it lands.
