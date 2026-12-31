@@ -1,0 +1,36 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to build and attach the executable to"
+        required: true
+        default: "v0.1.0"
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    env:
+      RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Build release executable
+        run: cargo build --release
+
+      - name: Attach executable to GitHub release
+        shell: bash
+        run: |
+          if ! gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release create "$RELEASE_TAG" --target "$GITHUB_SHA" --title "HTML Social Hub $RELEASE_TAG" --notes "Windows executable for HTML Social Hub $RELEASE_TAG. Run html-social-hub.exe, then open http://127.0.0.1:8080 in your browser."
+          fi
+          gh release upload "$RELEASE_TAG" target/release/html-social-hub.exe --clobber
